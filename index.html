@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miss Nada Al-Hassi - English Learning Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #1e40af;
+            --secondary: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+            --bg-light: #f9fafb;
+            --bg-white: #ffffff;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --border: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+            color: var(--text-dark);
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e40af 0%, #0891b2 100%);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            padding: 30px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+        }
+
+        .logo-text h1 {
+            font-size: 32px;
+            font-weight: 900;
+            margin: 0;
+            color: white;
+            font-family: 'Cairo', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .logo-text .english-name {
+            font-size: 18px;
+            color: #fbbf24;
+            margin: 5px 0 0 0;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text .subtitle {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.9);
+            margin: 3px 0 0 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .main-layout {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+            min-height: calc(100vh - 140px);
+            flex-direction: row-reverse;
+        }
+
+        .sidebar {
+            width: 320px;
+            background: var(--bg-white);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            overflow-y: auto;
+            max-height: calc(100vh - 160px);
+        }
+
+        .sidebar h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+        }
+
+        .unit-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .unit-card {
+            padding: 18px;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--bg-light);
+            text-align: right;
+        }
+
+        .unit-card:hover {
+            border-color: var(--primary);
+            background: #e3f2fd;
+            transform: translateX(-5px);
+        }
+
+        .unit-card.active {
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+            color: white;
+            border-color: #0891b2;
+        }
+
+        .unit-card.active .unit-number,
+        .unit-card.active .unit-title,
+        .unit-card.active .unit-desc {
+            color: white;
+        }
+
+        .unit-number {
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--primary);
+        }
+
+        .unit-title {
+            font-weight: 700;
+            margin: 8px 0;
+            font-size: 15px;
+        }
+
+        .unit-desc {
+            font-size: 13px;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        .content {
+            flex: 1;
+            background: var(--bg-white);
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            overflow-y: auto;
+            max-height: calc(100vh - 160px);
+        }
+
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-light);
+        }
+
+        .empty-state-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .unit-header {
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.2);
+        }
+
+        .unit-header h2 {
+            font-size: 32px;
+            margin-bottom: 8px;
+            font-weight: 900;
+        }
+
+        .unit-header p {
+            font-size: 15px;
+            opacity: 0.95;
+            margin: 5px 0;
+        }
+
+        .lessons-section h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .lessons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 18px;
+        }
+
+        .lesson-card {
+            padding: 22px;
+            background: var(--bg-light);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lesson-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.25);
+            transform: translateY(-3px);
+        }
+
+        .lesson-card h4 {
+            font-size: 17px;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .lesson-card .lesson-en {
+            font-size: 13px;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-style: italic;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .lesson-card .lesson-desc {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .lesson-stats {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .stat-badge {
+            font-size: 12px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            background: white;
+            border: 1px solid var(--border);
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .lesson-viewer {
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .lesson-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            cursor: pointer;
+            margin-bottom: 25px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            font-size: 15px;
+        }
+
+        .lesson-back:hover {
+            gap: 12px;
+            color: var(--primary-dark);
+        }
+
+        .lesson-title {
+            font-size: 32px;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            font-weight: 900;
+        }
+
+        .lesson-subtitle {
+            font-size: 15px;
+            color: var(--text-light);
+            margin-bottom: 25px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            border-bottom: 3px solid var(--border);
+            margin-bottom: 30px;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            padding: 14px 22px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-light);
+            border-bottom: 4px solid transparent;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .vocab-card {
+            padding: 20px;
+            background: var(--bg-light);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .vocab-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+        }
+
+        .vocab-word {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .vocab-pronunciation {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .vocab-translation {
+            font-size: 17px;
+            color: var(--text-dark);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .vocab-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 6px;
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .grammar-card {
+            padding: 22px;
+            background: linear-gradient(135deg, #f0fdf4 0%, #e0f7f4 100%);
+            border-right: 5px solid var(--success);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.1);
+        }
+
+        .grammar-rule {
+            font-weight: 700;
+            color: var(--success);
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .grammar-explanation {
+            background: white;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border-left: 3px solid var(--success);
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--text-dark);
+        }
+
+        .grammar-example {
+            background: white;
+            padding: 14px;
+            border-radius: 8px;
+            font-family: 'Poppins', monospace;
+            margin-bottom: 10px;
+            border-left: 3px solid var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .grammar-translation {
+            background: #fef3c7;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--text-dark);
+            border-left: 3px solid var(--warning);
+        }
+
+        .reading-section {
+            background: linear-gradient(135deg, #e0e7ff 0%, #f0f4f8 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .reading-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .reading-text {
+            background: white;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            line-height: 1.8;
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+
+        .reading-sentences {
+            background: white;
+            padding: 14px;
+            border-radius: 8px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .sentence-item {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .sentence-item:last-child {
+            border-bottom: none;
+        }
+
+        .sentence-en {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .sentence-ar {
+            color: var(--text-dark);
+        }
+
+        .exercise-card {
+            padding: 22px;
+            background: linear-gradient(135deg, #f3f4f6 0%, #e0e7ff 100%);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .exercise-number {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .exercise-question {
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+            font-size: 15px;
+        }
+
+        .exercise-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .exercise-option {
+            padding: 10px 12px;
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .exercise-option:hover {
+            border-color: var(--primary);
+            background: #e3f2fd;
+        }
+
+        .exercise-option.selected-correct {
+            background: #10b981;
+            color: white;
+            border-color: #10b981;
+        }
+
+        .exercise-option.selected-wrong {
+            background: #ef4444;
+            color: white;
+            border-color: #ef4444;
+        }
+
+        .exercise-answer {
+            background: white;
+            padding: 14px;
+            border-radius: 8px;
+            font-family: 'Poppins', monospace;
+            margin-bottom: 10px;
+            border-left: 3px solid var(--success);
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        .exercise-explanation {
+            background: #dbeafe;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--text-dark);
+            border-left: 3px solid var(--primary);
+            line-height: 1.7;
+        }
+
+        .keypoints-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .keypoint-item {
+            padding: 18px;
+            background: linear-gradient(135deg, #fef9e7 0%, #fef3c7 100%);
+            border-left: 5px solid var(--warning);
+            border-radius: 12px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.1);
+        }
+
+        .keypoint-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .keypoint-text {
+            color: var(--text-dark);
+            font-size: 15px;
+            line-height: 1.7;
+            font-weight: 600;
+        }
+
+        .unit-test {
+            background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #ec4899;
+            margin-top: 30px;
+        }
+
+        .unit-test h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #ec4899;
+            font-weight: 700;
+        }
+
+        .test-section {
+            margin-bottom: 25px;
+        }
+
+        .test-section h4 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .test-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border-left: 3px solid #ec4899;
+        }
+
+        .test-item input[type="radio"],
+        .test-item input[type="checkbox"] {
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+        .test-item label {
+            cursor: pointer;
+            display: block;
+            padding: 5px 0;
+        }
+
+        .test-submit-btn {
+            background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .test-submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(236, 72, 153, 0.3);
+        }
+
+        .test-result {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 5px solid #10b981;
+        }
+
+        .test-result.wrong {
+            border-left-color: #ef4444;
+        }
+
+        @media (max-width: 768px) {
+            .main-layout {
+                flex-direction: column-reverse;
+            }
+
+            .sidebar {
+                width: 100%;
+                max-height: auto;
+            }
+
+            .content {
+                max-height: auto;
+            }
+
+            .lessons-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .vocab-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .logo-text h1 {
+                font-size: 24px;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-light);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">📚</div>
+                    <div class="logo-text">
+                        <h1>الأستاذة ندى الحاسي</h1>
+                        <p class="english-name">Miss Nada Al-Hassi</p>
+                        <p class="subtitle">English Learning Portal</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-layout">
+            <div class="content" id="content">
+                <div class="empty-state">
+                    <div class="empty-state-icon">📖</div>
+                    <h3>اختر وحدة لبدء التعلم</h3>
+                    <p>اختر من الوحدات على اليمين لعرض الدروس والمحتوى</p>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <h2>📚 الوحدات الدراسية</h2>
+                <div class="unit-list" id="unitList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const curriculum = [
+            {
+                id: "unit-1",
+                number: 1,
+                title: "Describing Things",
+                arabicTitle: "وصف الأشياء",
+                page: 8,
+                color: "#06b6d4",
+                description: "تعلم كيفية وصف الأشياء والأماكن والأشخاص بالتفصيل",
+                lessons: [
+                    {
+                        id: "unit1-lesson1",
+                        title: "Lesson 1: At the Mall",
+                        englishTitle: "At the Mall",
+                        content: "تعلم كيفية وصف الأماكن والأشياء في مركز التسوق",
+                        vocabulary: [
+                            { word: "clock", translation: "ساعة", pronunciation: "/klɒk/" },
+                            { word: "information desk", translation: "مكتب المعلومات", pronunciation: "/ɪnfəˈmeɪʃn desk/" },
+                            { word: "queue", translation: "طابور", pronunciation: "/kjuː/" },
+                            { word: "security guard", translation: "حارس الأمن", pronunciation: "/sɪˈkjʊərɪti ɡɑːrd/" },
+                            { word: "shop assistant", translation: "موظف المتجر", pronunciation: "/ʃɒp əˈsɪstənt/" },
+                            { word: "plant", translation: "نبات", pronunciation: "/plɑːnt/" },
+                            { word: "cinema", translation: "سينما", pronunciation: "/ˈsɪnəmə/" },
+                            { word: "lift", translation: "مصعد", pronunciation: "/lɪft/" },
+                            { word: "escalator", translation: "سلم كهربائي", pronunciation: "/ˈeskəleɪtə/" }
+                        ],
+                        grammar: [
+                            {
+                                rule: "There is / There are",
+                                explanation: "نستخدم 'There is' مع الأسماء المفردة و 'There are' مع الأسماء الجمع. هذه الصيغة تستخدم للإشارة إلى وجود شيء ما في مكان معين.",
+                                examples: [
+                                    { example: "There is a clock in the mall.", translation: "توجد ساعة في مركز التسوق." },
+                                    { example: "There are plants everywhere.", translation: "توجد نباتات في كل مكان." },
+                                    { example: "There is an information desk.", translation: "يوجد مكتب معلومات." }
+                                ],
+                                exercises: [
+                                    { question: "أكمل: _____ a big mall in the city.", options: ["There is", "There are", "Is there"], answer: "There is", explanation: "نستخدم 'There is' مع المفرد 'mall'" },
+                                    { question: "أكمل: _____ many shops in the mall.", options: ["There is", "There are", "Is there"], answer: "There are", explanation: "نستخدم 'There are' مع الجمع 'shops'" }
+                                ]
+                            },
+                            {
+                                rule: "النفي والاستفهام مع Any",
+                                explanation: "في النفي والاستفهام مع 'there are'، نستخدم 'any' بدلاً من 'some'. في الجملة السالبة: There aren't any shops. في السؤال: Are there any shops?",
+                                examples: [
+                                    { example: "There aren't any supermarkets.", translation: "لا توجد أي سوبر ماركت." },
+                                    { example: "There aren't any sweet shops.", translation: "لا توجد أي متاجر حلويات." },
+                                    { example: "Are there any shops?", translation: "هل توجد أي متاجر؟" },
+                                    { example: "Are there any plants?", translation: "هل توجد أي نباتات؟" }
+                                ],
+                                exercises: [
+                                    { question: "أكمل: There aren't _____ sweet shops.", options: ["a", "any", "some"], answer: "any", explanation: "نستخدم 'any' في النفي مع 'there are'" },
+                                    { question: "أكمل: _____ there any plants?", options: ["Are", "Is", "Do"], answer: "Are", explanation: "نستخدم 'Are' مع 'there' في السؤال" }
+                                ]
+                            },
+                            {
+                                rule: "It has / It doesn't have",
+                                explanation: "نستخدم 'It has' لوصف ما تمتلكه الأماكن أو الأشياء. في النفي نستخدم 'It doesn't have' مع 'any'.",
+                                examples: [
+                                    { example: "It has a big car park.", translation: "لديها موقف سيارات كبير." },
+                                    { example: "It doesn't have any bakeries.", translation: "ليس لديها أي مخابز." },
+                                    { example: "It has lots of clothes shops.", translation: "لديها الكثير من متاجر الملابس." }
+                                ],
+                                exercises: [
+                                    { question: "أكمل: It _____ a swimming pool.", options: ["has", "have", "is"], answer: "has", explanation: "'has' مع المفرد 'It'" }
+                                ]
+                            }
+                        ],
+                        readingComprehension: {
+                            title: "قراءة فهم: وصف مركز التسوق",
+                            text: "The mall is a beautiful place. There is a big clock at the entrance. There are many shops inside. There is an information desk near the lift. There are plants everywhere. There aren't any restaurants in the mall, but there are many cafes. The mall has a big car park and an escalator.",
+                            sentences: [
+                                { en: "There is a big clock at the entrance.", ar: "توجد ساعة كبيرة عند المدخل." },
+                                { en: "There are many shops inside.", ar: "توجد متاجر كثيرة بالداخل." },
+                                { en: "There is an information desk near the lift.", ar: "يوجد مكتب معلومات بالقرب من المصعد." },
+                                { en: "There aren't any restaurants in the mall.", ar: "لا توجد أي مطاعم في مركز التسوق." },
+                                { en: "The mall has a big car park.", ar: "مركز التسوق يملك موقف سيارات كبير." }
+                            ]
+                        },
+                        exercises: [
+                            { question: "ترجم: There is a beautiful mall in the city.", answer: "يوجد مركز تسوق جميل في المدينة.", explanation: "There is مع المفرد" },
+                            { question: "أكمل: There _____ many plants in the mall.", answer: "are", explanation: "'are' مع الجمع 'plants'" },
+                            { question: "أكمل: Are there _____ information desks?", answer: "any", explanation: "'any' في السؤال" }
+                        ],
+                        keyPoints: [
+                            "There is + مفرد",
+                            "There are + جمع",
+                            "There isn't + any (النفي)",
+                            "There aren't + any (النفي)",
+                            "Are there any...? (السؤال)",
+                            "It has + خصائص",
+                            "It doesn't have + any"
+                        ]
+                    },
+                    {
+                        id: "unit1-lesson2",
+                        title: "Lesson 2: Hurry up! It's time to go!",
+                        englishTitle: "Telling the Time",
+                        content: "تعلم كيفية قراءة الساعة والتحدث عن الوقت",
+                        vocabulary: [
+                            { word: "time", translation: "وقت", pronunciation: "/taɪm/" },
+                            { word: "o'clock", translation: "الساعة", pronunciation: "/əˈklɒk/" },
+                            { word: "half past", translation: "والنصف", pronunciation: "/hɑːf pɑːst/" },
+                            { word: "quarter", translation: "ربع", pronunciation: "/ˈkwɔːtə/" },
+                            { word: "minute", translation: "دقيقة", pronunciation: "/ˈmɪnɪt/" },
+                            { word: "hour", translation: "ساعة", pronunciation: "/ˈaʊə/" },
+                            { word: "past", translation: "و", pronunciation: "/pɑːst/" },
+                            { word: "to", translation: "إلا", pronunciation: "/tuː/" }
+                        ],
+                        grammar: [
+                            {
+                                rule: "قراءة الساعة - الساعات الكاملة",
+                                explanation: "لقراءة الساعات الكاملة، نستخدم الرقم + o'clock. مثال: 3 o'clock = الساعة الثالثة",
+                                examples: [
+                                    { example: "It's 1 o'clock.", translation: "الساعة الواحدة." },
+                                    { example: "It's 3 o'clock.", translation: "الساعة الثالثة." },
+                                    { example: "It's 12 o'clock.", translation: "الساعة الثانية عشرة." }
+                                ],
+                                exercises: [
+                                    { question: "كيف تقول الساعة 5 بالإنجليزية؟", options: ["It's 5 o'clock", "It's 5 past", "It's 5 to"], answer: "It's 5 o'clock", explanation: "نستخدم o'clock للساعات الكاملة" }
+                                ]
+                            },
+                            {
+                                rule: "قراءة الساعة - النصف والأرباع",
+                                explanation: "نستخدم 'half past' للنصف و 'quarter past' للربع الأول و 'quarter to' للربع الأخير",
+                                examples: [
+                                    { example: "It's half past 5.", translation: "الساعة الخمسة والنصف." },
+                                    { example: "It's quarter past 3.", translation: "الساعة الثالثة والربع." },
+                                    { example: "It's quarter to 6.", translation: "الساعة السادسة إلا الربع." }
+                                ],
+                                exercises: [
+                                    { question: "كيف تقول الساعة 4:30 بالإنجليزية؟", options: ["It's half past 4", "It's 4 past", "It's quarter to 4"], answer: "It's half past 4", explanation: "half past تستخدم للنصف" }
+                                ]
+                            }
+                        ],
+                        readingComprehension: {
+                            title: "قراءة فهم: الوقت",
+                            text: "It's 3 o'clock. I was waiting in a queue at the mall. It was half past 3 when I finished. My friend was shopping at quarter past 3. We met at quarter to 4. It was a busy day at the mall.",
+                            sentences: [
+                                { en: "It's 3 o'clock.", ar: "الساعة الثالثة." },
+                                { en: "It was half past 3 when I finished.", ar: "كانت الساعة الثالثة والنصف عندما انتهيت." },
+                                { en: "We met at quarter to 4.", ar: "التقينا الساعة الرابعة إلا الربع." },
+                                { en: "It was a busy day.", ar: "كان يوماً مزدحماً." }
+                            ]
+                        },
+                        exercises: [
+                            { question: "ترجم: What time is it? It's 7 o'clock.", answer: "كم الساعة؟ الساعة السابعة.", explanation: "o'clock تستخدم للساعات الكاملة" },
+                            { question: "أكمل: It's quarter _____ 3.", answer: "past", explanation: "quarter past = الربع الأول" }
+                        ],
+                        keyPoints: [
+                            "o'clock للساعات الكاملة",
+                            "half past للنصف",
+                            "quarter past للربع الأول",
+                            "quarter to للربع الأخير",
+                            "past و to للدقائق"
+                        ]
+                    },
+                    {
+                        id: "unit1-lesson3",
+                        title: "Lesson 3: Car of the year!",
+                        englishTitle: "Describing Objects - Panther 3.0D",
+                        content: "تعلم كيفية وصف الأشياء والسيارات بالتفصيل",
+                        vocabulary: [
+                            { word: "airbags", translation: "وسائد الهواء", pronunciation: "/ˈeəbæɡz/" },
+                            { word: "CD player", translation: "مشغل أقراص", pronunciation: "/ˌsiː ˈdiː ˈpleɪə/" },
+                            { word: "electric windows", translation: "نوافذ كهربائية", pronunciation: "/ɪˈlektrɪk ˈwɪndəʊz/" },
+                            { word: "GPS", translation: "نظام تحديد المواقع", pronunciation: "/ˌdʒiː piː ˈes/" },
+                            { word: "sunroof", translation: "سقف شمسي", pronunciation: "/ˈsʌnruːf/" },
+                            { word: "tinted windows", translation: "نوافذ معتمة", pronunciation: "/ˈtɪntɪd ˈwɪndəʊz/" },
+                            { word: "feature", translation: "ميزة", pronunciation: "/ˈfiːtʃə/" },
+                            { word: "safety", translation: "أمان", pronunciation: "/ˈseɪfti/" },
+                            { word: "expensive", translation: "مكلف", pronunciation: "/ɪkˈspensɪv/" },
+                            { word: "warranty", translation: "ضمان", pronunciation: "/ˈwɒrənti/" }
+                        ],
+                        grammar: [
+                            {
+                                rule: "استخدام Has/Have مع الخصائص",
+                                explanation: "نستخدم 'has' مع الأسماء المفردة و 'have' مع الأسماء الجمع أو الضمائر I, you, we, they لوصف الأشياء التي يمتلكها الشيء",
+                                examples: [
+                                    { example: "The car has airbags.", translation: "السيارة بها وسائد هواء." },
+                                    { example: "It has electric windows.", translation: "لديها نوافذ كهربائية." },
+                                    { example: "Modern cars have GPS.", translation: "السيارات الحديثة بها نظام تحديد مواقع." }
+                                ],
+                                exercises: [
+                                    { question: "أكمل: The car _____ a sunroof.", options: ["have", "has", "having"], answer: "has", explanation: "نستخدم 'has' مع المفرد 'car'" }
+                                ]
+                            }
+                        ],
+                        readingComprehension: {
+                            title: "قراءة فهم: سيارة بانثر 3.0D",
+                            text: "The car is called Panther 3.0D. It is Car of the Year at a major motor show. The car looks beautiful and modern. It has a very strong and quiet engine. Many people like to look at its nice shape. Children like to sit inside and try the electric seats and windows. The car has airbags for the driver and passengers. It is a very safe car. The car has GPS to help drivers find places. It has a CD player and a video game player. The car has a sunroof and tinted windows. It has a lot of space inside. The car has seats for eight people. There is space for bags and luggage. The car looks expensive, but it is not very expensive. It is cheap to run and saves fuel. It does 12 kilometres per litre. The car has a four-year warranty.",
+                            sentences: [
+                                { en: "The car is called Panther 3.0D.", ar: "السيارة اسمها بانثر 3.0D" },
+                                { en: "It is Car of the Year.", ar: "إنها سيارة العام" },
+                                { en: "The car looks beautiful and modern.", ar: "السيارة شكلها جميل وعصري" },
+                                { en: "It has a very strong and quiet engine.", ar: "لديها محرك قوي وهادئ جداً" },
+                                { en: "The car has airbags for safety.", ar: "السيارة بها وسائد هوائية للأمان" },
+                                { en: "It has GPS to help drivers find places.", ar: "لديها نظام تحديد مواقع لمساعدة السائقين" },
+                                { en: "The car has seats for eight people.", ar: "السيارة تتسع لثمانية أشخاص" },
+                                { en: "It does 12 kilometres per litre.", ar: "تقطع 12 كيلومتر لكل لتر" },
+                                { en: "The car has a four-year warranty.", ar: "السيارة لها ضمان لمدة أربع سنوات" }
+                            ]
+                        },
+                        exercises: [
+                            { question: "ترجم: The car has many safety features.", answer: "السيارة بها العديد من ميزات الأمان.", explanation: "has تستخدم مع المفرد" }
+                        ],
+                        keyPoints: [
+                            "has مع المفرد",
+                            "have مع الجمع",
+                            "وصف الميزات والخصائص",
+                            "الخصائص الأساسية للسيارة"
+                        ],
+                        testData: {
+                            trueOrFalse: [
+                                { statement: "The car is called Panther 3.0D.", answer: true, correction: "" },
+                                { statement: "The car is very unsafe.", answer: false, correction: "The car is very safe." },
+                                { statement: "The car has airbags for the driver and passengers.", answer: true, correction: "" },
+                                { statement: "The car has a GPS system.", answer: true, correction: "" },
+                                { statement: "The car has seats for four people only.", answer: false, correction: "The car has seats for eight people." },
+                                { statement: "The car is cheap to run and saves fuel.", answer: true, correction: "" },
+                                { statement: "The car has a sunroof and tinted windows.", answer: true, correction: "" },
+                                { statement: "The car does 12 kilometres per litre.", answer: true, correction: "" }
+                            ],
+                            multipleChoice: [
+                                { question: "What is the name of the car?", options: ["Tiger 2.0", "Panther 3.0D", "Lion 4.0"], answer: 1 },
+                                { question: "The car is very ______.", options: ["old", "safe", "dirty"], answer: 1 },
+                                { question: "How many people can sit in the car?", options: ["Four", "Six", "Eight"], answer: 2 },
+                                { question: "What helps drivers find places?", options: ["CD player", "GPS", "Sunroof"], answer: 1 },
+                                { question: "The car has ______ for safety.", options: ["airbags", "tinted windows", "a CD player"], answer: 0 },
+                                { question: "The car does ______ kilometres per litre.", options: ["5", "10", "12"], answer: 2 },
+                                { question: "The car has a warranty for ______ years.", options: ["two", "four", "six"], answer: 1 }
+                            ]
+                        }
+                    },
+                    {
+                        id: "unit1-lesson4",
+                        title: "Lesson 4: Buying and Selling",
+                        englishTitle: "Shopping and Commerce",
+                        content: "تعلم المفردات المتعلقة بالتسوق والبيع والأسباب",
+                        vocabulary: [
+                            { word: "disc brakes", translation: "فرامل قرصية", pronunciation: "/dɪsk breɪks/" },
+                            { word: "suspension", translation: "نظام التعليق", pronunciation: "/səˈspenʃn/" },
+                            { word: "windproof", translation: "مقاوم للرياح", pronunciation: "/ˈwɪndpruːf/" },
+                            { word: "lightweight", translation: "خفيف الوزن", pronunciation: "/ˈlaɪtweɪt/" },
+                            { word: "insect-proof", translation: "مقاوم للحشرات", pronunciation: "/ˈɪnsekt pruːf/" },
+                            { word: "comfortable", translation: "مريح", pronunciation: "/ˈkʌmftəbl/" },
+                            { word: "price", translation: "السعر", pronunciation: "/praɪs/" },
+                            { word: "quality", translation: "الجودة", pronunciation: "/ˈkwɒlɪti/" }
+                        ],
+                        grammar: [
+                            {
+                                rule: "Giving reasons - إعطاء الأسباب",
+                                explanation: "نستخدم 'so' و 'to' للتعبير عن السبب والنتيجة. 'to' + infinitive للغرض، و 'so' لربط السبب بالنتيجة.",
+                                examples: [
+                                    { example: "There are disc brakes to help you stop quickly.", translation: "هناك فرامل قرصية لمساعدتك على التوقف بسرعة." },
+                                    { example: "It is easy to put up so you won't waste time.", translation: "إنه سهل التركيب لذا لن تضيع وقتك." },
+                                    { example: "There are clear instructions, so you can put it up easily.", translation: "هناك تعليمات واضحة، لذا يمكنك تركيبها بسهولة." }
+                                ],
+                                exercises: [
+                                    { question: "أكمل: It has suspension _____ help you keep on the road.", options: ["to", "for", "so"], answer: "to", explanation: "'to' + infinitive للغرض" }
+                                ]
+                            }
+                        ],
+                        readingComprehension: {
+                            title: "قراءة فهم: المنتج",
+                            text: "This bike is lightweight and windproof. It has disc brakes to help you stop quickly. It has a comfortable seat. The price is good and the quality is excellent. It has suspension to keep you safe. It's insect-proof so you can use it anywhere.",
+                            sentences: [
+                                { en: "This bike is lightweight and windproof.", ar: "هذه الدراجة خفيفة الوزن ومقاومة للرياح." },
+                                { en: "It has disc brakes.", ar: "لديها فرامل قرصية." },
+                                { en: "It has a comfortable seat.", ar: "لديها مقعد مريح." },
+                                { en: "The quality is excellent.", ar: "الجودة ممتازة." },
+                                { en: "It's insect-proof.", ar: "إنها مقاومة للحشرات." }
+                            ]
+                        },
+                        exercises: [
+                            { question: "ترجم: The bike has disc brakes and a comfortable seat.", answer: "الدراجة بها فرامل قرصية ومقعد مريح.", explanation: "has تستخدم مع المفرد" }
+                        ],
+                        keyPoints: [
+                            "الصفات المركبة",
+                            "وصف المنتجات",
+                            "التعابير التجارية",
+                            "الجودة والسعر",
+                            "إعطاء الأسباب"
+                        ]
+                    },
+                    {
+                        id: "unit1-lesson5",
+                        title: "Lesson 5: Adjectives and Word Order",
+                        englishTitle: "Adjective Order",
+                        content: "تعلم ترتيب الصفات الصحيح عند وصف الأشياء",
+                        vocabulary: [
+                            { word: "tall", translation: "طويل", pronunciation: "/tɔːl/" },
+                            { word: "short", translation: "قصير", pronunciation: "/ʃɔːt/" },
+                            { word: "beautiful", translation: "جميل", pronunciation: "/ˈbjuːtɪfl/" },
+                            { word: "friendly", translation: "ودود", pronunciation: "/ˈfrendli/" },
+                            { word: "intelligent", translation: "ذكي", pronunciation: "/ɪnˈtelɪdʒənt/" },
+                            { word: "strong", translation: "قوي", pronunciation: "/strɒŋ/" },
+                            { word: "kind", translation: "لطيف", pronunciation: "/kaɪnd/" },
+                            { word: "honest", translation: "صادق", pronunciation: "/ˈɒnɪst/" }
+                        ],
+                        grammar: [
+                            {
+                                rule: "ترتيب الصفات (Adjective Order)",
+                                explanation: "عند استخدام أكثر من صفة، يجب اتباع ترتيب معين:<br>1) الرأي (beautiful, ugly)<br>2) الحجم (big, small)<br>3) العمر (old, new)<br>4) اللون (red, blue)<br>5) الأصل/الصناعة (French, Italian)<br>6) المادة (wooden, plastic)<br><br>مثال: a beautiful red French car (سيارة فرنسية حمراء جميلة)",
+                                examples: [
+                                    { example: "She is a tall, intelligent, and kind person.", translation: "هي شخصية طويلة وذكية ولطيفة." },
+                                    { example: "It's a beautiful red car.", translation: "إنها سيارة حمراء جميلة." },
+                                    { example: "The new French car is expensive.", translation: "السيارة الفرنسية الجديدة غالية الثمن." },
+                                    { example: "It's a big, old, wooden house.", translation: "إنه منزل خشبي قديم كبير." },
+                                    { example: "A small, round, blue table.", translation: "طاولة زرقاء مستديرة صغيرة." }
+                                ],
+                                exercises: [
+                                    { question: "رتب الصفات بشكل صحيح: car / beautiful / red / French", options: ["beautiful red French car", "red beautiful French car", "French beautiful red car"], answer: "beautiful red French car", explanation: "الترتيب: الرأي (beautiful) ثم اللون (red) ثم الأصل (French)" },
+                                    { question: "أكمل: It's a _____ old _____ house. (big/wooden)", options: ["big wooden", "wooden big", "big old wooden"], answer: "big wooden", explanation: "الحجم (big) ثم المادة (wooden)" }
+                                ]
+                            },
+                            {
+                                rule: "الصفات الشخصية - الوصف الجسدي",
+                                explanation: "نستخدم الصفات لوصف المظهر الجسدي للأشخاص. يمكن أن تأتي الصفات قبل الاسم أو بعد فعل الربط",
+                                examples: [
+                                    { example: "She is tall and beautiful.", translation: "هي طويلة وجميلة." },
+                                    { example: "He is a tall man.", translation: "هو رجل طويل." },
+                                    { example: "They are short and friendly.", translation: "هم قصيرو القامة وودودون." }
+                                ],
+                                exercises: [
+                                    { question: "أكمل: She is _____ and intelligent.", options: ["beautiful", "beauty", "beautify"], answer: "beautiful", explanation: "نستخدم الصفة beautiful" }
+                                ]
+                            },
+                            {
+                                rule: "الصفات الشخصية - الطباع والشخصية",
+                                explanation: "نستخدم الصفات لوصف شخصية الأشخاص وطباعهم مثل: friendly, kind, honest, intelligent",
+                                examples: [
+                                    { example: "She is friendly and kind.", translation: "هي ودية ولطيفة." },
+                                    { example: "He is intelligent and honest.", translation: "هو ذكي وصادق." },
+                                    { example: "They are strong and brave.", translation: "هم أقوياء وشجعان." }
+                                ],
+                                exercises: [
+                                    { question: "أكمل: A _____ person tells the truth.", options: ["honest", "honesty", "honestly"], answer: "honest", explanation: "نستخدم الصفة honest" }
+                                ]
+                            }
+                        ],
+                        readingComprehension: {
+                            title: "قراءة فهم: الأشخاص والأشياء",
+                            text: "John is a tall, intelligent, and kind person. He has a beautiful red car. The car is a new French model. It's expensive but very comfortable. His friend Sarah is a short, friendly, and honest woman. She has a small, old, blue bicycle. They both love their vehicles.",
+                            sentences: [
+                                { en: "John is a tall, intelligent, and kind person.", ar: "جون شخص طويل وذكي ولطيف." },
+                                { en: "He has a beautiful red car.", ar: "لديه سيارة حمراء جميلة." },
+                                { en: "The car is a new French model.", ar: "السيارة موديل فرنسي جديد." },
+                                { en: "It's expensive but very comfortable.", ar: "إنها غالية لكن مريحة جداً." },
+                                { en: "Sarah has a small, old, blue bicycle.", ar: "سارة لديها دراجة زرقاء قديمة صغيرة." }
+                            ]
+                        },
+                        exercises: [
+                            { question: "ترجم: He is a tall, intelligent, and friendly person.", answer: "هو شخص طويل وذكي وودود.", explanation: "نستخدم الصفات لوصف الأشخاص" },
+                            { question: "رتب الصفات: car / old / big / red", answer: "big red old car", explanation: "الحجم ثم اللون ثم العمر" }
+                        ],
+                        keyPoints: [
+                            "ترتيب الصفات الصحيح",
+                            "الرأي → الحجم → العمر → اللون → الأصل → المادة",
+                            "الصفات الشخصية",
+                            "وصف المظهر والشخصية",
+                            "أمثلة عملية"
+                        ]
+                    },
+                    {
+                        id: "unit1-lesson6",
+                        title: "Lesson 6: Comparative Forms",
+                        englishTitle: "Comparing Things",
+                        content: "تعلم صيغ المقارنة",
+                        vocabulary: [
+                            { word: "bigger", translation: "أكبر", pronunciation: "/ˈbɪɡə/" },
+                            { word: "smaller", translation: "أصغر", pronunciation: "/ˈsmɔːlə/" },
+                            { word: "more beautiful", translation: "أجمل", pronunciation: "/mɔː ˈbjuːtɪfl/" },
+                            { word: "faster", translation: "أسرع", pronunciation: "/ˈfɑːstə/" },
+                            { word: "slower", translation: "أبطأ", pronunciation: "/ˈsləʊə/" },
+                            { word: "better", translation: "أفضل", pronunciation: "/ˈbetə/" },
+                            { word: "worse", translation: "أسوأ", pronunciation: "/wɜːs/" },
+                            { word: "more expensive", translation: "أغلى", pronunciation: "/mɔː ɪkˈspensɪv/" }
+                        ],
+                        grammar: [
+                            {
+                                rule: "صيغ المقارنة - الصفات القصيرة",
+                                explanation: "للصفات القصيرة (syllable واحد أو اثنين)، نضيف -er ونستخدم than للمقارنة.<br><br>القاعدة العامة: نضيف -er + than<br>مثال: tall تصبح taller (أطول)<br><br>الصفات التي تنتهي بـ CVC (حرف ساكن-متحرك-ساكن): نكرر الحرف الأخير<br>مثال: big تصبح bigger (أكبر), hot تصبح hotter (أحرّ)",
+                                examples: [
+                                    { example: "This car is bigger than that one.", translation: "هذه السيارة أكبر من تلك." },
+                                    { example: "She is taller than her sister.", translation: "هي أطول من أختها." },
+                                    { example: "This bike is faster than mine.", translation: "هذه الدراجة أسرع من دراجتي." }
+                                ],
+                                exercises: [
+                                    { question: "أكمل: This house is _____ than that one.", options: ["bigger", "more big", "big"], answer: "bigger", explanation: "نضيف -er للصفات القصيرة" }
+                                ]
+                            },
+                            {
+                                rule: "صيغ المقارنة - الصفات الطويلة",
+                                explanation: "للصفات الطويلة (3 مقاطع أو أكثر)، نستخدم more + الصفة + than<br><br>مثال: interesting تصبح more interesting (أكثر إثارة)",
+                                examples: [
+                                    { example: "This movie is more interesting than that one.", translation: "هذا الفيلم أكثر إثارة من ذلك." },
+                                    { example: "She is more intelligent than her brother.", translation: "هي أكثر ذكاءً من أخيها." },
+                                    { example: "This car is more expensive than mine.", translation: "هذه السيارة أغلى من سيارتي." }
+                                ],
+                                exercises: [
+                                    { question: "أكمل: This book is _____ than that one.", options: ["more interesting", "interestinger", "interesting"], answer: "more interesting", explanation: "نستخدم more مع الصفات الطويلة" }
+                                ]
+                            },
+                            {
+                                rule: "صيغ المقارنة غير النظامية",
+                                explanation: "بعض الصفات لها صيغ مقارنة غير نظامية:<br>good → better (أفضل)<br>bad → worse (أسوأ)<br>far → farther (أبعد)",
+                                examples: [
+                                    { example: "This is better than that.", translation: "هذا أفضل من ذلك." },
+                                    { example: "That is worse than this.", translation: "ذلك أسوأ من هذا." },
+                                    { example: "My house is farther than yours.", translation: "منزلي أبعد من منزلك." }
+                                ],
+                                exercises: [
+                                    { question: "أكمل: This is _____ than that.", options: ["better", "more good", "gooder"], answer: "better", explanation: "better هي الصيغة غير النظامية لـ good" }
+                                ]
+                            }
+                        ],
+                        readingComprehension: {
+                            title: "قراءة فهم: المقارنة",
+                            text: "John's car is bigger and more expensive than Sarah's car. John's car is red and French. Sarah's car is blue and old. John's car is faster and more beautiful. But Sarah's car is smaller and easier to park. Both cars are good, but they are different.",
+                            sentences: [
+                                { en: "John's car is bigger than Sarah's.", ar: "سيارة جون أكبر من سيارة سارة." },
+                                { en: "John's car is more expensive.", ar: "سيارة جون أغلى." },
+                                { en: "John's car is faster and more beautiful.", ar: "سيارة جون أسرع وأجمل." },
+                                { en: "Sarah's car is smaller and easier to park.", ar: "سيارة سارة أصغر وأسهل في الركن." },
+                                { en: "Both cars are good.", ar: "كلا السيارتين جيدتان." }
+                            ]
+                        },
+                        exercises: [
+                            { question: "ترجم: This car is bigger and faster than that one.", answer: "هذه السيارة أكبر وأسرع من تلك.", explanation: "نستخدم -er للصفات القصيرة" }
+                        ],
+                        keyPoints: [
+                            "صيغ المقارنة للصفات القصيرة: -er + than",
+                            "صيغ المقارنة للصفات الطويلة: more + adjective + than",
+                            "than للمقارنة",
+                            "الصيغ غير النظامية: good→better, bad→worse"
+                        ]
+                    },
+                    {
+                        id: "unit1-lesson7",
+                        title: "Lesson 7: Superlative Forms",
+                        englishTitle: "Superlatives",
+                        content: "تعلم صيغ التفضيل",
+                        vocabulary: [
+                            { word: "biggest", translation: "الأكبر", pronunciation: "/ˈbɪɡɪst/" },
+                            { word: "smallest", translation: "الأصغر", pronunciation: "/ˈsmɔːlɪst/" },
+                            { word: "most beautiful", translation: "الأجمل", pronunciation: "/məʊst ˈbjuːtɪfl/" },
+                            { word: "fastest", translation: "الأسرع", pronunciation: "/ˈfɑːstɪst/" },
+                            { word: "slowest", translation: "الأبطأ", pronunciation: "/ˈsləʊɪst/" },
+                            { word: "best", translation: "الأفضل", pronunciation: "/best/" },
+                            { word: "worst", translation: "الأسوأ", pronunciation: "/wɜːst/" },
+                            { word: "most expensive", translation: "الأغلى", pronunciation: "/məʊst ɪkˈspensɪv/" }
+                        ],
+                        grammar: [
+                            {
+                                rule: "صيغ التفضيل - الصفات القصيرة",
+                                explanation: "للصفات القصيرة، نضيف -est ونستخدم the قبل الصفة. لا نستخدم than في التفضيل.",
+                                examples: [
+                                    { example: "This is the biggest car.", translation: "هذه أكبر سيارة." },
+                                    { example: "She is the tallest girl in the class.", translation: "هي أطول فتاة في الفصل." },
+                                    { example: "This is the fastest bike.", translation: "هذه أسرع دراجة." }
+                                ],
+                                exercises: [
+                                    { question: "أكمل: This is the _____ house in the city.", options: ["biggest", "more big", "big"], answer: "biggest", explanation: "نضيف -est للصفات القصيرة" }
+                                ]
+                            },
+                            {
+                                rule: "صيغ التفضيل - الصفات الطويلة",
+                                explanation: "للصفات الطويلة، نستخدم the most + الصفة",
+                                examples: [
+                                    { example: "This is the most beautiful car.", translation: "هذه أجمل سيارة." },
+                                    { example: "She is the most intelligent student.", translation: "هي الطالبة الأكثر ذكاءً." },
+                                    { example: "This is the most expensive house.", translation: "هذا أغلى منزل." }
+                                ],
+                                exercises: [
+                                    { question: "أكمل: This is the _____ movie I've ever seen.", options: ["most interesting", "interestingest", "interesting"], answer: "most interesting", explanation: "نستخدم the most مع الصفات الطويلة" }
+                                ]
+                            },
+                            {
+                                rule: "صيغ التفضيل غير النظامية",
+                                explanation: "بعض الصفات لها صيغ تفضيل غير نظامية:<br>good → the best (الأفضل)<br>bad → the worst (الأسوأ)<br>far → the farthest (الأبعد)",
+                                examples: [
+                                    { example: "This is the best car.", translation: "هذه أفضل سيارة." },
+                                    { example: "That is the worst day.", translation: "ذلك أسوأ يوم." },
+                                    { example: "He lives the farthest away.", translation: "هو يسكن الأبعد." }
+                                ],
+                                exercises: [
+                                    { question: "أكمل: This is the _____ car.", options: ["best", "most good", "goodest"], answer: "best", explanation: "best هي الصيغة غير النظامية لـ good" }
+                                ]
+                            }
+                        ],
+                        readingComprehension: {
+                            title: "قراءة فهم: التفضيل",
+                            text: "John has the biggest car in the city. It's the most beautiful and the most expensive car. Sarah has the smallest car. It's the fastest car. The red car is the best car in the mall. The blue car is the worst car. John's car is the most comfortable.",
+                            sentences: [
+                                { en: "John has the biggest car.", ar: "جون لديه أكبر سيارة." },
+                                { en: "It's the most beautiful car.", ar: "إنها أجمل سيارة." },
+                                { en: "It's the most expensive car.", ar: "إنها أغلى سيارة." },
+                                { en: "Sarah has the smallest car.", ar: "سارة لديها أصغر سيارة." },
+                                { en: "John's car is the most comfortable.", ar: "سيارة جون الأكثر راحة." }
+                            ]
+                        },
+                        exercises: [
+                            { question: "ترجم: This is the biggest and fastest car in the world.", answer: "هذه أكبر وأسرع سيارة في العالم.", explanation: "نستخدم -est للصفات القصيرة" }
+                        ],
+                        keyPoints: [
+                            "صيغ التفضيل للصفات القصيرة: the + adjective + est",
+                            "صيغ التفضيل للصفات الطويلة: the most + adjective",
+                            "the مع التفضيل",
+                            "الصيغ غير النظامية: good→best, bad→worst"
+                        ]
+                    },
+                    {
+                        id: "unit1-lesson8",
+                        title: "Lesson 8: Unit 1 Test",
+                        englishTitle: "Unit 1 Comprehensive Test",
+                        content: "اختبار شامل لكل محتوى الوحدة الأولى",
+                        vocabulary: [],
+                        grammar: [],
+                        exercises: [],
+                        keyPoints: [],
+                        isTest: true
+                    }
+                ]
+            },
+            {
+                id: "unit-2",
+                number: 2,
+                title: "Spare Time Activities",
+                arabicTitle: "أنشطة وقت الفراغ",
+                page: 22,
+                color: "#10b981",
+                description: "استكشف الأنشطة والهوايات المختلفة والتعبير عن الإعجاب والعدم",
+                lessons: [
+                    {
+                        id: "unit2-lesson1",
+                        title: "Lesson 1: Hobbies and Interests",
+                        englishTitle: "What do you like doing?",
+                        content: "تعلم عن الهوايات والأنشطة المختلفة",
+                        vocabulary: [
+                            { word: "hobby", translation: "هواية", pronunciation: "/ˈhɒbi/" },
+                            { word: "swimming", translation: "السباحة", pronunciation: "/ˈswɪmɪŋ/" },
+                            { word: "camping", translation: "التخييم", pronunciation: "/ˈkæmpɪŋ/" },
+                            { word: "fishing", translation: "الصيد", pronunciation: "/ˈfɪʃɪŋ/" },
+                            { word: "sailing", translation: "الإبحار", pronunciation: "/ˈseɪlɪŋ/" }
+                        ],
+                        grammar: [
+                            {
+                                rule: "Verbs + Gerund (-ing)",
+                                explanation: "نضيف -ing للفعل لتحويله إلى اسم. يستخدم بعد الأفعال مثل like, enjoy, love. الصيغة: verb + gerund",
+                                examples: [
+                                    { example: "I love swimming.", translation: "أحب السباحة." },
+                                    { example: "She enjoys camping.", translation: "تستمتع بالتخييم." },
+                                    { example: "They like fishing.", translation: "يحبون الصيد." }
+                                ],
+                                exercises: []
+                            }
+                        ],
+                        readingComprehension: {
+                            title: "قراءة فهم: الهوايات",
+                            text: "John loves swimming and camping. He enjoys fishing on weekends. Sarah loves reading and painting. She enjoys singing.",
+                            sentences: [
+                                { en: "John loves swimming and camping.", ar: "جون يحب السباحة والتخييم." },
+                                { en: "He enjoys fishing on weekends.", ar: "يستمتع بالصيد في نهاية الأسبوع." },
+                                { en: "Sarah loves reading and painting.", ar: "سارة تحب القراءة والرسم." }
+                            ]
+                        },
+                        exercises: [],
+                        keyPoints: ["الأفعال + ing", "الهوايات والأنشطة"]
+                    },
+                    {
+                        id: "unit2-lesson2",
+                        title: "Lesson 2: Like, Dislike, and Hate",
+                        englishTitle: "Expressing Preferences",
+                        content: "الفرق بين like و dislike و hate",
+                        vocabulary: [
+                            { word: "like", translation: "يحب", pronunciation: "/laɪk/" },
+                            { word: "dislike", translation: "يكره", pronunciation: "/dɪsˈlaɪk/" },
+                            { word: "hate", translation: "يكره جداً", pronunciation: "/heɪt/" },
+                            { word: "enjoy", translation: "يستمتع", pronunciation: "/ɪnˈdʒɔɪ/" },
+                            { word: "love", translation: "يحب جداً", pronunciation: "/lʌv/" }
+                        ],
+                        grammar: [
+                            {
+                                rule: "الفرق بين: like, dislike, hate",
+                                explanation: "don't like = لا أحب (محايد)<br>dislike = أكره (أقوى)<br>hate = أكره جداً (الأقوى)<br><br>كلاهما يستخدم مع gerund (-ing)",
+                                examples: [
+                                    { example: "I don't like fishing.", translation: "لا أحب الصيد." },
+                                    { example: "I dislike waiting.", translation: "أكره الانتظار." },
+                                    { example: "I hate wasting time.", translation: "أكره إضاعة الوقت." }
+                                ],
+                                exercises: []
+                            }
+                        ],
+                        readingComprehension: {
+                            title: "قراءة فهم: التفضيلات",
+                            text: "John loves swimming and camping. He doesn't like waiting in queues. He dislike sitting at home. He hates wasting time. Sarah loves reading and painting. She doesn't like loud noises. She dislike crowded places.",
+                            sentences: [
+                                { en: "John loves swimming and camping.", ar: "جون يحب السباحة والتخييم." },
+                                { en: "He doesn't like waiting.", ar: "لا يحب الانتظار." },
+                                { en: "He dislike sitting at home.", ar: "يكره الجلوس في البيت." },
+                                { en: "He hates wasting time.", ar: "يكره إضاعة الوقت." },
+                                { en: "Sarah loves reading and painting.", ar: "سارة تحب القراءة والرسم." }
+                            ]
+                        },
+                        exercises: [],
+                        keyPoints: ["الفرق بين like/dislike/hate", "التعبير عن التفضيلات"]
+                    },
+                    {
+                        id: "unit2-lesson3",
+                        title: "Lesson 3: Sports and Games",
+                        englishTitle: "Sports Activities",
+                        content: "تعلم عن الرياضات والألعاب المختلفة",
+                        vocabulary: [
+                            { word: "football", translation: "كرة القدم", pronunciation: "/ˈfʊtbɔːl/" },
+                            { word: "basketball", translation: "كرة السلة", pronunciation: "/ˈbɑːskɪtbɔːl/" },
+                            { word: "tennis", translation: "التنس", pronunciation: "/ˈtenɪs/" },
+                            { word: "volleyball", translation: "الكرة الطائرة", pronunciation: "/ˈvɒlɪbɔːl/" }
+                        ],
+                        grammar: [],
+                        readingComprehension: {
+                            title: "قراءة فهم: الرياضات",
+                            text: "Many people love playing sports. Some like football, others like basketball. Tennis is popular too. Volleyball is fun to play with friends.",
+                            sentences: [
+                                { en: "Many people love playing sports.", ar: "الكثير من الناس يحبون ممارسة الرياضة." },
+                                { en: "Some like football.", ar: "البعض يحب كرة القدم." },
+                                { en: "Tennis is popular.", ar: "التنس شهير." }
+                            ]
+                        },
+                        exercises: [],
+                        keyPoints: ["أسماء الرياضات", "الأنشطة الرياضية"]
+                    },
+                    {
+                        id: "unit2-lesson4",
+                        title: "Lesson 4: Music and Arts",
+                        englishTitle: "Creative Activities",
+                        content: "الأنشطة الفنية والموسيقية",
+                        vocabulary: [
+                            { word: "music", translation: "موسيقى", pronunciation: "/ˈmjuːzɪk/" },
+                            { word: "singing", translation: "الغناء", pronunciation: "/ˈsɪŋɪŋ/" },
+                            { word: "dancing", translation: "الرقص", pronunciation: "/ˈdɑːnsɪŋ/" },
+                            { word: "painting", translation: "الرسم", pronunciation: "/ˈpeɪntɪŋ/" }
+                        ],
+                        grammar: [],
+                        readingComprehension: {
+                            title: "قراءة فهم: الفنون",
+                            text: "Sarah loves music and arts. She enjoys singing and dancing. She likes painting pictures. Many people enjoy creative activities.",
+                            sentences: [
+                                { en: "Sarah loves music and arts.", ar: "سارة تحب الموسيقى والفنون." },
+                                { en: "She enjoys singing and dancing.", ar: "تستمتع بالغناء والرقص." },
+                                { en: "She likes painting pictures.", ar: "تحب رسم الصور." }
+                            ]
+                        },
+                        exercises: [],
+                        keyPoints: ["الأنشطة الفنية", "الموسيقى والرقص"]
+                    },
+                    {
+                        id: "unit2-lesson5",
+                        title: "Lesson 5: Outdoor Activities",
+                        englishTitle: "Nature and Outdoor Fun",
+                        content: "الأنشطة الخارجية والطبيعة",
+                        vocabulary: [
+                            { word: "hiking", translation: "المشي لمسافات طويلة", pronunciation: "/ˈhaɪkɪŋ/" },
+                            { word: "picnic", translation: "نزهة", pronunciation: "/ˈpɪknɪk/" },
+                            { word: "cycling", translation: "ركوب الدراجات", pronunciation: "/ˈsaɪklɪŋ/" },
+                            { word: "rock climbing", translation: "تسلق الصخور", pronunciation: "/rɒk ˈklaɪmɪŋ/" }
+                        ],
+                        grammar: [],
+                        readingComprehension: {
+                            title: "قراءة فهم: الأنشطة الخارجية",
+                            text: "Many people enjoy outdoor activities. Hiking and cycling are popular. Picnics are fun with family and friends. Rock climbing is exciting and challenging.",
+                            sentences: [
+                                { en: "Many people enjoy outdoor activities.", ar: "الكثير من الناس يستمتعون بالأنشطة الخارجية." },
+                                { en: "Hiking and cycling are popular.", ar: "المشي والدراجات شهيرة." },
+                                { en: "Picnics are fun with family.", ar: "النزهات ممتعة مع العائلة." }
+                            ]
+                        },
+                        exercises: [],
+                        keyPoints: ["الأنشطة الخارجية", "الطبيعة والمغامرة"]
+                    },
+                    {
+                        id: "unit2-lesson6",
+                        title: "Lesson 6: Indoor Activities",
+                        englishTitle: "Indoor Hobbies",
+                        content: "الأنشطة الداخلية والهوايات المنزلية",
+                        vocabulary: [
+                            { word: "reading", translation: "القراءة", pronunciation: "/ˈriːdɪŋ/" },
+                            { word: "watching TV", translation: "مشاهدة التلفاز", pronunciation: "/ˈwɒtʃɪŋ ˈtiː ˈviː/" },
+                            { word: "playing games", translation: "لعب الألعاب", pronunciation: "/ˈpleɪɪŋ ɡeɪmz/" },
+                            { word: "cooking", translation: "الطهي", pronunciation: "/ˈkʊkɪŋ/" }
+                        ],
+                        grammar: [],
+                        readingComprehension: {
+                            title: "قراءة فهم: الأنشطة الداخلية",
+                            text: "Many people enjoy indoor activities. Reading is a popular hobby. Watching TV is relaxing. Playing games is fun. Cooking is both a hobby and a skill.",
+                            sentences: [
+                                { en: "Many people enjoy indoor activities.", ar: "الكثير من الناس يستمتعون بالأنشطة الداخلية." },
+                                { en: "Reading is a popular hobby.", ar: "القراءة هواية شهيرة." },
+                                { en: "Watching TV is relaxing.", ar: "مشاهدة التلفاز مريحة." }
+                            ]
+                        },
+                        exercises: [],
+                        keyPoints: ["الهوايات المنزلية", "الأنشطة الداخلية"]
+                    },
+                    {
+                        id: "unit2-lesson7",
+                        title: "Lesson 7: Social Activities",
+                        englishTitle: "Activities with Friends",
+                        content: "الأنشطة الاجتماعية مع الأصدقاء",
+                        vocabulary: [
+                            { word: "chatting", translation: "الحديث", pronunciation: "/ˈtʃætɪŋ/" },
+                            { word: "meeting friends", translation: "لقاء الأصدقاء", pronunciation: "/ˈmiːtɪŋ frendz/" },
+                            { word: "going out", translation: "الخروج", pronunciation: "/ˈɡəʊɪŋ aʊt/" },
+                            { word: "shopping", translation: "التسوق", pronunciation: "/ˈʃɒpɪŋ/" }
+                        ],
+                        grammar: [],
+                        readingComprehension: {
+                            title: "قراءة فهم: الأنشطة الاجتماعية",
+                            text: "Friends enjoy spending time together. Chatting and laughing are fun. Going out to eat is popular. Shopping with friends is enjoyable.",
+                            sentences: [
+                                { en: "Friends enjoy spending time together.", ar: "الأصدقاء يستمتعون بقضاء الوقت معاً." },
+                                { en: "Chatting and laughing are fun.", ar: "الحديث والضحك ممتعان." },
+                                { en: "Going out to eat is popular.", ar: "الخروج للأكل شهير." }
+                            ]
+                        },
+                        exercises: [],
+                        keyPoints: ["الأنشطة الاجتماعية", "قضاء الوقت مع الأصدقاء"]
+                    },
+                    {
+                        id: "unit2-lesson8",
+                        title: "Lesson 8: Unit 2 Test",
+                        englishTitle: "Unit 2 Comprehensive Test",
+                        content: "اختبار شامل لكل محتوى الوحدة الثانية",
+                        vocabulary: [],
+                        grammar: [],
+                        exercises: [],
+                        keyPoints: [],
+                        isTest: true
+                    }
+                ]
+            },
+            {
+                id: "unit-3",
+                number: 3,
+                title: "Our World",
+                arabicTitle: "عالمنا",
+                page: 36,
+                color: "#f59e0b",
+                description: "تعرف على الحيوانات والطبيعة والبيئة",
+                lessons: Array(8).fill(null).map((_, i) => ({
+                    id: `unit3-lesson${i+1}`,
+                    title: `Lesson ${i+1}`,
+                    englishTitle: ["Animals and Nature", "Wild Animals", "Domestic Animals", "Birds and Insects", "Marine Life", "Endangered Species", "Environmental Protection", "Unit 3 Test"][i],
+                    content: "تعلم عن الحيوانات والطبيعة",
+                    vocabulary: [
+                        { word: "animal", translation: "حيوان", pronunciation: "/ˈænɪml/" },
+                        { word: "nature", translation: "طبيعة", pronunciation: "/ˈneɪtʃə/" },
+                        { word: "bird", translation: "طائر", pronunciation: "/bɜːrd/" },
+                        { word: "insect", translation: "حشرة", pronunciation: "/ˈɪnsekt/" },
+                        { word: "habitat", translation: "موطن", pronunciation: "/ˈhæbɪtæt/" }
+                    ],
+                    grammar: [
+                        {
+                            rule: "Can للقدرات",
+                            explanation: "نستخدم can لوصف القدرات والإمكانيات. الصيغة: subject + can + verb",
+                            examples: [
+                                { example: "Lions can run fast.", translation: "الأسود تستطيع الركض بسرعة." },
+                                { example: "Birds can fly.", translation: "الطيور تستطيع الطيران." }
+                            ],
+                            exercises: []
+                        }
+                    ],
+                    readingComprehension: {
+                        title: "قراءة فهم: الحيوانات",
+                        text: "Lions are big animals. They can run very fast. Birds can fly high. Fish can swim in water. Insects are small. They can move quickly.",
+                        sentences: [
+                            { en: "Lions are big animals.", ar: "الأسود حيوانات كبيرة." },
+                            { en: "They can run very fast.", ar: "يمكنهم الركض بسرعة كبيرة." },
+                            { en: "Birds can fly high.", ar: "الطيور تستطيع الطيران عالياً." },
+                            { en: "Fish can swim in water.", ar: "الأسماك تستطيع السباحة في الماء." }
+                        ]
+                    },
+                    exercises: [],
+                    keyPoints: ["أسماء الحيوانات", "استخدام can"]
+                }))
+            },
+            {
+                id: "unit-5",
+                number: 5,
+                title: "The Media",
+                arabicTitle: "الإعلام",
+                page: 58,
+                color: "#f59e0b",
+                description: "تعلم المفردات المتعلقة بالإعلام والتلفاز",
+                lessons: Array(8).fill(null).map((_, i) => ({
+                    id: `unit5-lesson${i+1}`,
+                    title: `Lesson ${i+1}`,
+                    englishTitle: ["News and Media", "Television", "Newspapers and Magazines", "Radio and Podcasts", "Social Media", "Advertising", "Media Influence", "Unit 5 Test"][i],
+                    content: "تعلم عن الإعلام والأخبار",
+                    vocabulary: [
+                        { word: "news", translation: "أخبار", pronunciation: "/njuːz/" },
+                        { word: "media", translation: "إعلام", pronunciation: "/ˈmiːdiə/" },
+                        { word: "sport", translation: "رياضة", pronunciation: "/spɔːrt/" },
+                        { word: "newspaper", translation: "جريدة", pronunciation: "/ˈnjuːzpeɪpə/" },
+                        { word: "magazine", translation: "مجلة", pronunciation: "/ˌmæɡəˈziːn/" }
+                    ],
+                    grammar: [
+                        {
+                            rule: "Past Simple و Past Continuous",
+                            explanation: "نستخدم Past Simple للأحداث المكتملة و Past Continuous للأحداث المستمرة في الماضي",
+                            examples: [
+                                { example: "The match was exciting.", translation: "كانت المباراة مثيرة." },
+                                { example: "I was watching the news when he called.", translation: "كنت أشاهد الأخبار عندما اتصل." }
+                            ],
+                            exercises: []
+                        }
+                    ],
+                    readingComprehension: {
+                        title: "قراءة فهم: الإعلام",
+                        text: "The news was interesting yesterday. I was watching the sports news when my friend called. The match was exciting. The newspaper had good articles. The magazine was about nature.",
+                        sentences: [
+                            { en: "The news was interesting.", ar: "الأخبار كانت مثيرة للاهتمام." },
+                            { en: "I was watching the sports news.", ar: "كنت أشاهد أخبار الرياضة." },
+                            { en: "The match was exciting.", ar: "كانت المباراة مثيرة." },
+                            { en: "The newspaper had good articles.", ar: "الجريدة كانت بها مقالات جيدة." }
+                        ]
+                    },
+                    exercises: [],
+                    keyPoints: ["مفردات الإعلام", "الأخبار والتقارير"]
+                }))
+            },
+            {
+                id: "unit-6",
+                number: 6,
+                title: "Jobs and Careers",
+                arabicTitle: "الوظائف والمهن",
+                page: 72,
+                color: "#ec4899",
+                description: "استكشف مختلف الوظائف والمهن والتخطيط المهني",
+                lessons: Array(8).fill(null).map((_, i) => ({
+                    id: `unit6-lesson${i+1}`,
+                    title: `Lesson ${i+1}`,
+                    englishTitle: ["Professions and Jobs", "Doctor and Nurses", "Teachers and Education", "Engineers and Builders", "Business and Finance", "Arts and Entertainment", "Career Planning", "Unit 6 Test"][i],
+                    content: "تعلم عن الوظائف والمهن",
+                    vocabulary: [
+                        { word: "job", translation: "وظيفة", pronunciation: "/dʒɒb/" },
+                        { word: "career", translation: "مهنة", pronunciation: "/kəˈrɪə/" },
+                        { word: "doctor", translation: "طبيب", pronunciation: "/ˈdɒktə/" },
+                        { word: "teacher", translation: "معلم", pronunciation: "/ˈtiːtʃə/" },
+                        { word: "engineer", translation: "مهندس", pronunciation: "/ˌendʒɪˈnɪə/" }
+                    ],
+                    grammar: [
+                        {
+                            rule: "Going to + infinitive",
+                            explanation: "نستخدم going to للتعبير عن الخطط والنوايا المستقبلية",
+                            examples: [
+                                { example: "I'm going to be a doctor.", translation: "سأصبح طبيباً." },
+                                { example: "She is going to study engineering.", translation: "ستدرس الهندسة." }
+                            ],
+                            exercises: []
+                        }
+                    ],
+                    readingComprehension: {
+                        title: "قراءة فهم: الوظائف",
+                        text: "John wants to be an engineer. He is going to study hard. Sarah wants to be a teacher. She is going to work with children. They have good jobs. They love their careers.",
+                        sentences: [
+                            { en: "John wants to be an engineer.", ar: "جون يريد أن يصبح مهندساً." },
+                            { en: "He is going to study hard.", ar: "سيدرس بجد." },
+                            { en: "Sarah wants to be a teacher.", ar: "سارة تريد أن تصبح معلمة." },
+                            { en: "She is going to work with children.", ar: "ستعمل مع الأطفال." }
+                        ]
+                    },
+                    exercises: [],
+                    keyPoints: ["أسماء الوظائف", "الطموحات"]
+                }))
+            },
+            {
+                id: "unit-7",
+                number: 7,
+                title: "Other Countries",
+                arabicTitle: "دول أخرى",
+                page: 84,
+                color: "#a855f7",
+                description: "تعرف على دول وثقافات مختلفة حول العالم",
+                lessons: Array(8).fill(null).map((_, i) => ({
+                    id: `unit7-lesson${i+1}`,
+                    title: `Lesson ${i+1}`,
+                    englishTitle: ["Countries and Cultures", "Europe", "Asia", "Africa", "Americas", "Landmarks and Monuments", "Travel and Tourism", "Unit 7 Test"][i],
+                    content: "تعلم عن الدول والثقافات",
+                    vocabulary: [
+                        { word: "country", translation: "دولة", pronunciation: "/ˈkʌntri/" },
+                        { word: "culture", translation: "ثقافة", pronunciation: "/ˈkʌltʃə/" },
+                        { word: "nationality", translation: "جنسية", pronunciation: "/næʃəˈnælɪti/" },
+                        { word: "travel", translation: "سفر", pronunciation: "/ˈtrævl/" },
+                        { word: "tourist", translation: "سائح", pronunciation: "/ˈtʊərɪst/" }
+                    ],
+                    grammar: [
+                        {
+                            rule: "Present Perfect",
+                            explanation: "نستخدم Present Perfect للأحداث التي حدثت في الماضي وتأثيرها على الحاضر",
+                            examples: [
+                                { example: "I have been to France.", translation: "لقد ذهبت إلى فرنسا." },
+                                { example: "She has visited many countries.", translation: "لقد زارت دول كثيرة." }
+                            ],
+                            exercises: []
+                        }
+                    ],
+                    readingComprehension: {
+                        title: "قراءة فهم: الدول",
+                        text: "France is a beautiful country. Paris is the capital. I have been to France. I have visited many museums. The culture is interesting. The people are friendly. I have traveled to many countries.",
+                        sentences: [
+                            { en: "France is a beautiful country.", ar: "فرنسا دولة جميلة." },
+                            { en: "Paris is the capital.", ar: "باريس هي العاصمة." },
+                            { en: "I have been to France.", ar: "لقد ذهبت إلى فرنسا." },
+                            { en: "The culture is interesting.", ar: "الثقافة مثيرة للاهتمام." }
+                        ]
+                    },
+                    exercises: [],
+                    keyPoints: ["أسماء الدول", "الثقافات"]
+                }))
+            }
+        ];
+
+        let selectedUnit = null;
+        let selectedLesson = null;
+
+        function init() {
+            renderUnits();
+        }
+
+        function renderUnits() {
+            const unitList = document.getElementById('unitList');
+            unitList.innerHTML = curriculum.map(unit => `
+                <div class="unit-card" onclick="selectUnit(event, '${unit.id}')">
+                    <div class="unit-number">Unit ${unit.number} | ص${unit.page}</div>
+                    <div class="unit-title">${unit.title}</div>
+                    <div class="unit-desc">${unit.arabicTitle}</div>
+                    <div class="unit-desc">${unit.lessons.length} دروس</div>
+                </div>
+            `).join('');
+        }
+
+        function selectUnit(event, unitId) {
+            selectedUnit = curriculum.find(u => u.id === unitId);
+            selectedLesson = null;
+
+            document.querySelectorAll('.unit-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+
+            renderContent();
+        }
+
+        function renderContent() {
+            const content = document.getElementById('content');
+
+            if (!selectedLesson && selectedUnit) {
+                content.innerHTML = `
+                    <div class="unit-header">
+                        <h2>Unit ${selectedUnit.number}: ${selectedUnit.title}</h2>
+                        <p>الوحدة ${selectedUnit.number}: ${selectedUnit.arabicTitle}</p>
+                        <p>${selectedUnit.description}</p>
+                    </div>
+                    <div class="lessons-section">
+                        <h3>📖 الدروس (${selectedUnit.lessons.length} درس)</h3>
+                        <div class="lessons-grid">
+                            ${selectedUnit.lessons.map(lesson => `
+                                <div class="lesson-card" onclick="selectLesson('${lesson.id}')">
+                                    <h4>${lesson.title}</h4>
+                                    <p class="lesson-en">${lesson.englishTitle}</p>
+                                    <p class="lesson-desc">${lesson.content}</p>
+                                    <div class="lesson-stats">
+                                        <span class="stat-badge">📚 ${lesson.vocabulary.length} كلمات</span>
+                                        <span class="stat-badge">✏️ ${lesson.grammar.length} قواعد</span>
+                                        <span class="stat-badge">❓ ${lesson.exercises.length} تمارين</span>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (selectedLesson) {
+                renderLessonViewer();
+            }
+        }
+
+        function selectLesson(lessonId) {
+            selectedLesson = selectedUnit.lessons.find(l => l.id === lessonId);
+            renderContent();
+        }
+
+        function renderLessonViewer() {
+            const content = document.getElementById('content');
+            const lesson = selectedLesson;
+
+            let testHTML = '';
+            if (lesson.isTest && lesson.id === "unit1-lesson8") {
+                testHTML = `
+                    <div class="unit-test">
+                        <h3>🎯 اختبار شامل للوحدة الأولى</h3>
+                        
+                        <div class="test-section">
+                            <h4>❌ True or False - صح أم خطأ</h4>
+                            <div id="trueOrFalseTest"></div>
+                        </div>
+
+                        <div class="test-section">
+                            <h4>🔘 Multiple Choice - اختر الإجابة الصحيحة</h4>
+                            <div id="multipleChoiceTest"></div>
+                        </div>
+
+                        <button class="test-submit-btn" onclick="submitTest()">تقديم الاختبار</button>
+                        <div id="testResult"></div>
+                    </div>
+                `;
+            } else if (lesson.isTest) {
+                testHTML = `
+                    <div class="unit-test">
+                        <h3>🎯 اختبار شامل للوحدة</h3>
+                        <p>سيتم إضافة الاختبار قريباً</p>
+                    </div>
+                `;
+            }
+
+            content.innerHTML = `
+                <div class="lesson-viewer">
+                    <div class="lesson-back" onclick="goBack()">← العودة إلى الوحدة</div>
+                    <h2 class="lesson-title">${lesson.title}</h2>
+                    <p class="lesson-subtitle">${lesson.englishTitle}</p>
+
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="switchTab(event, 'vocab')">📚 المفردات</button>
+                        <button class="tab-btn" onclick="switchTab(event, 'grammar')">✏️ القواعد</button>
+                        ${lesson.readingComprehension ? '<button class="tab-btn" onclick="switchTab(event, \'reading\')">📖 القراءة</button>' : ''}
+                        <button class="tab-btn" onclick="switchTab(event, 'exercises')">❓ التمارين</button>
+                        <button class="tab-btn" onclick="switchTab(event, 'keypoints')">⭐ النقاط المهمة</button>
+                    </div>
+
+                    <div id="vocab" class="tab-content active">
+                        ${lesson.vocabulary.length > 0 ? `
+                            <div class="vocab-grid">
+                                ${lesson.vocabulary.map((vocab, idx) => `
+                                    <div class="vocab-card">
+                                        <div class="vocab-word">${vocab.word}</div>
+                                        <div class="vocab-pronunciation">${vocab.pronunciation}</div>
+                                        <div class="vocab-translation">${vocab.translation}</div>
+                                        <div class="vocab-actions">
+                                            <button class="action-btn" onclick="speak('${vocab.word}')">🔊 اسمع</button>
+                                            <button class="action-btn" onclick="copyText('${vocab.word} - ${vocab.translation}')">📋 انسخ</button>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        ` : '<p>لا توجد مفردات في هذا الدرس</p>'}
+                    </div>
+
+                    <div id="grammar" class="tab-content">
+                        ${lesson.grammar.length > 0 ? `
+                            ${lesson.grammar.map((gram, gramIdx) => `
+                                <div class="grammar-card">
+                                    <div class="grammar-rule">${gram.rule}</div>
+                                    <div class="grammar-explanation">${gram.explanation}</div>
+                                    
+                                    <h4 style="margin-top: 15px; margin-bottom: 10px; color: var(--text-dark); font-weight: 700;">أمثلة:</h4>
+                                    ${gram.examples.map(ex => `
+                                        <div style="margin-bottom: 12px;">
+                                            <div class="grammar-example">${ex.example}</div>
+                                            <div class="grammar-translation">${ex.translation}</div>
+                                        </div>
+                                    `).join('')}
+                                    
+                                    ${gram.exercises && gram.exercises.length > 0 ? `
+                                        <h4 style="margin-top: 15px; margin-bottom: 10px; color: var(--text-dark); font-weight: 700;">تمارين على هذه القاعدة:</h4>
+                                        ${gram.exercises.map((ex, exIdx) => `
+                                            <div class="exercise-card">
+                                                <div class="exercise-number">تمرين ${exIdx + 1}</div>
+                                                <div class="exercise-question">${ex.question}</div>
+                                                <div class="exercise-options">
+                                                    ${ex.options.map((opt, optIdx) => `
+                                                        <div class="exercise-option" onclick="checkAnswer(this, '${ex.answer}', '${ex.explanation}')">${opt}</div>
+                                                    `).join('')}
+                                                </div>
+                                            </div>
+                                        `).join('')}
+                                    ` : ''}
+                                </div>
+                            `).join('')}
+                        ` : '<p>لا توجد قواعد في هذا الدرس</p>'}
+                    </div>
+
+                    ${lesson.readingComprehension ? `
+                        <div id="reading" class="tab-content">
+                            <div class="reading-section">
+                                <div class="reading-title">${lesson.readingComprehension.title}</div>
+                                <div class="reading-text">${lesson.readingComprehension.text}</div>
+                                <div class="reading-sentences">
+                                    <h4 style="margin-bottom: 15px; color: var(--primary); font-weight: 700;">جمل مستفادة من القطعة:</h4>
+                                    ${lesson.readingComprehension.sentences.map((sent, idx) => `
+                                        <div class="sentence-item">
+                                            <div class="sentence-en">${idx + 1}. ${sent.en}</div>
+                                            <div class="sentence-ar">${sent.ar}</div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    <div id="exercises" class="tab-content">
+                        ${lesson.exercises.length > 0 ? `
+                            ${lesson.exercises.map((ex, idx) => `
+                                <div class="exercise-card">
+                                    <div class="exercise-number">تمرين ${idx + 1}</div>
+                                    <div class="exercise-question">${ex.question}</div>
+                                    <div class="exercise-answer">الإجابة: ${ex.answer}</div>
+                                    <div class="exercise-explanation">${ex.explanation}</div>
+                                </div>
+                            `).join('')}
+                        ` : '<p>لا توجد تمارين إضافية في هذا الدرس</p>'}
+                    </div>
+
+                    <div id="keypoints" class="tab-content">
+                        ${lesson.keyPoints.length > 0 ? `
+                            <div class="keypoints-list">
+                                ${lesson.keyPoints.map(point => `
+                                    <div class="keypoint-item">
+                                        <div class="keypoint-icon">⭐</div>
+                                        <div class="keypoint-text">${point}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        ` : '<p>لا توجد نقاط مهمة في هذا الدرس</p>'}
+                    </div>
+
+                    ${testHTML}
+                </div>
+            `;
+
+            if (lesson.isTest && lesson.id === "unit1-lesson8" && lesson.testData) {
+                renderInteractiveTest(lesson.testData);
+            }
+        }
+
+        function renderInteractiveTest(testData) {
+            let trueOrFalseHTML = '';
+            testData.trueOrFalse.forEach((item, idx) => {
+                trueOrFalseHTML += `
+                    <div class="test-item">
+                        <strong>${idx + 1}. ${item.statement}</strong>
+                        <div style="margin-top: 10px;">
+                            <label style="margin-left: 15px;">
+                                <input type="radio" name="tof_${idx}" value="true" onchange="handleTestAnswer('tof', ${idx}, this.value, ${item.answer}, '${item.correction}')">
+                                ✔️ صح (True)
+                            </label>
+                            <label style="margin-left: 15px;">
+                                <input type="radio" name="tof_${idx}" value="false" onchange="handleTestAnswer('tof', ${idx}, this.value, ${item.answer}, '${item.correction}')">
+                                ❌ خطأ (False)
+                            </label>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('trueOrFalseTest').innerHTML = trueOrFalseHTML;
+
+            let multipleChoiceHTML = '';
+            testData.multipleChoice.forEach((item, idx) => {
+                multipleChoiceHTML += `
+                    <div class="test-item">
+                        <strong>${idx + 1}. ${item.question}</strong>
+                        <div style="margin-top: 10px;">
+                            ${item.options.map((opt, optIdx) => `
+                                <label style="display: block; margin: 8px 0;">
+                                    <input type="radio" name="mc_${idx}" value="${optIdx}" onchange="handleTestAnswer('mc', ${idx}, ${optIdx}, ${item.answer}, '')">
+                                    ${String.fromCharCode(97 + optIdx)}) ${opt}
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('multipleChoiceTest').innerHTML = multipleChoiceHTML;
+        }
+
+        function handleTestAnswer(type, index, value, correctAnswer, correction) {
+            const isCorrect = (type === 'tof') ? (value === 'true') === correctAnswer : parseInt(value) === correctAnswer;
+            
+            if (isCorrect) {
+                alert('✅ إجابة صحيحة!');
+            } else {
+                let message = '❌ إجابة خاطئة!\n\n';
+                if (correction) {
+                    message += `التصحيح: ${correction}`;
+                } else {
+                    message += `الإجابة الصحيحة: ${correctAnswer}`;
+                }
+                alert(message);
+            }
+        }
+
+        function goBack() {
+            selectedLesson = null;
+            renderContent();
+        }
+
+        function switchTab(event, tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function checkAnswer(element, correctAnswer, explanation) {
+            const userAnswer = element.textContent.trim();
+            if (userAnswer === correctAnswer) {
+                element.classList.add('selected-correct');
+                alert('✅ إجابة صحيحة!\n\n' + explanation);
+            } else {
+                element.classList.add('selected-wrong');
+                alert('❌ إجابة خاطئة!\n\nالإجابة الصحيحة: ' + correctAnswer + '\n\n' + explanation);
+            }
+        }
+
+        function speak(text) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function copyText(text) {
+            navigator.clipboard.writeText(text);
+            alert('✅ تم النسخ بنجاح!');
+        }
+
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
